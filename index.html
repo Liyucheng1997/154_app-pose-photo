@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>拍照姿势参考 · Demo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ 首页：筛选 + 姿势库 ============ -->
+  <main id="home-view">
+    <header class="hero">
+      <h1>不知道怎么摆姿势？</h1>
+      <p class="hero-sub">选场景 → 挑一个参考姿势 → 打开相机对照着拍</p>
+      <button id="random-btn" class="btn btn-primary btn-block">🎲 随便给我一个姿势</button>
+    </header>
+
+    <section class="filters">
+      <div class="filter-group" data-group="scene">
+        <div class="filter-label">场景</div>
+        <div class="chip-row" id="filter-scene"></div>
+      </div>
+      <div class="filter-group" data-group="location">
+        <div class="filter-label">地点</div>
+        <div class="chip-row" id="filter-location"></div>
+      </div>
+      <div class="filter-group" data-group="style">
+        <div class="filter-label">风格</div>
+        <div class="chip-row" id="filter-style"></div>
+      </div>
+    </section>
+
+    <section class="gallery-wrap">
+      <div class="gallery-count"><span id="pose-count">0</span> 个参考姿势</div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+  </main>
+
+  <!-- ============ 姿势详情弹层 ============ -->
+  <div id="detail-view" class="overlay hidden">
+    <div class="detail-sheet">
+      <button class="icon-btn close-btn" id="detail-close">✕</button>
+      <div class="detail-skeleton" id="detail-skeleton"></div>
+      <h2 id="detail-name"></h2>
+      <ul class="tips-list" id="detail-tips"></ul>
+      <div class="detail-actions">
+        <button class="btn btn-primary btn-block" id="detail-camera-btn">📷 打开相机对照拍</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 相机对照视图 ============ -->
+  <div id="camera-view" class="overlay hidden">
+    <video id="camera-video" autoplay playsinline muted></video>
+    <div class="camera-top-bar">
+      <button class="icon-btn" id="camera-close">✕</button>
+      <div class="camera-pose-name" id="camera-pose-name"></div>
+      <button class="icon-btn" id="camera-flip">🔄</button>
+    </div>
+
+    <svg id="camera-skeleton" viewBox="0 0 200 320" preserveAspectRatio="xMidYMid meet"></svg>
+
+    <div id="camera-permission-hint" class="camera-hint hidden">
+      需要摄像头权限才能对照拍摄。请允许浏览器访问摄像头，或检查系统摄像头是否被占用。
+    </div>
+
+    <div class="camera-bottom-bar">
+      <div class="opacity-row">
+        <span>参考线透明度</span>
+        <input type="range" id="opacity-slider" min="10" max="90" value="55">
+      </div>
+      <div class="camera-controls">
+        <button class="icon-btn ctrl-btn" id="pose-prev">◀ 上一个</button>
+        <button class="shutter-btn" id="shutter-btn"></button>
+        <button class="icon-btn ctrl-btn" id="pose-next">下一个 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 拍摄结果预览 ============ -->
+  <div id="result-view" class="overlay hidden">
+    <img id="result-image" alt="拍摄结果">
+    <div class="result-bar">
+      <button class="btn btn-secondary" id="result-retake">重拍</button>
+      <a class="btn btn-primary" id="result-save" download="pose-photo.png">保存照片</a>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/poses.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
